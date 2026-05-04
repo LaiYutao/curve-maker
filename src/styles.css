@@ -1,0 +1,40 @@
+/* 引入 Tailwind 的基础样式、组件层和工具类。 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局主题设置。 */
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #f7f5f0;
+}
+
+/* 统一盒模型，避免宽高计算时额外加上 padding/border。 */
+* {
+  box-sizing: border-box;
+}
+
+/* 页面默认不留白，并限制最小宽度。 */
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* 让表单控件继承当前字体。 */
+button,
+input {
+  font: inherit;
+}
+
+/* 窄屏时右侧属性栏移动到画布下方。 */
+@media (max-width: 860px) {
+  main > div {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    border-left: 0;
+    border-top: 1px solid rgb(228 228 231);
+  }
+}
