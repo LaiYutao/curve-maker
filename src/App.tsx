@@ -888,25 +888,30 @@ export function App() {
               <Toggle
                 checked={analysis.showSamples}
                 label="采样点"
+                // 切换采样点可视化层。
                 onChange={() => setAnalysis((value) => ({ ...value, showSamples: !value.showSamples }))}
               />
               <Toggle
                 checked={analysis.showProbe}
                 label="切线 / 法线"
+                // 切换探针、切线和法线显示。
                 onChange={() => setAnalysis((value) => ({ ...value, showProbe: !value.showProbe }))}
               />
               <Toggle
                 checked={analysis.showCasteljau}
                 label="De Casteljau"
+                // 切换 De Casteljau 算法辅助层。
                 onChange={() => setAnalysis((value) => ({ ...value, showCasteljau: !value.showCasteljau }))}
               />
             </div>
 
+            {/* 曲率标尺：绝对模式颜色稳定，相对模式更突出当前曲线内部差异。 */}
             <div className="mt-5">
               <span className="mb-2 block text-xs font-medium text-slate-400">曲率标尺</span>
               <div className="grid grid-cols-2 rounded-md border border-slate-700 bg-slate-900 p-1">
                 <button
                   type="button"
+                  // 绝对曲率使用固定上限 CURVATURE_HEAT_CAP。
                   onClick={() => setAnalysis((value) => ({ ...value, curvatureScale: 'absolute' }))}
                   className={`h-8 rounded text-sm transition ${
                     analysis.curvatureScale === 'absolute'
@@ -918,6 +923,7 @@ export function App() {
                 </button>
                 <button
                   type="button"
+                  // 相对曲率使用当前路径的最大曲率 peakCurvature。
                   onClick={() => setAnalysis((value) => ({ ...value, curvatureScale: 'relative' }))}
                   className={`h-8 rounded text-sm transition ${
                     analysis.curvatureScale === 'relative'
@@ -946,6 +952,7 @@ export function App() {
                 min="6"
                 max="48"
                 value={analysis.sampleDensity}
+                // 调整每段曲线的采样数量，会影响热力图、采样点和长度估算。
                 onChange={(event) =>
                   setAnalysis((value) => ({ ...value, sampleDensity: Number(event.target.value) }))
                 }
@@ -965,11 +972,13 @@ export function App() {
                 max="1"
                 step="0.01"
                 value={analysis.probeT}
+                // 调整全局路径参数 t，用于移动探针。
                 onChange={(event) => setAnalysis((value) => ({ ...value, probeT: Number(event.target.value) }))}
                 className="w-full accent-yellow-300"
               />
             </label>
 
+            {/* 显示 De Casteljau 当前绑定的曲线段和段内参数。 */}
             <div className="mt-5 rounded-md border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-slate-300">
               De Casteljau 跟随探针：
               <span className="ml-1 text-orange-300">
@@ -986,18 +995,22 @@ export function App() {
               Geometry
             </h3>
             <dl className="space-y-2 text-sm">
+              {/* 曲线长度通过采样折线近似得到。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">长度估算</dt>
                 <dd>{Math.round(curveLength)}</dd>
               </div>
+              {/* segments.length 是当前路径拆分后的几何段数量。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">曲线段</dt>
                 <dd>{segments.length}</dd>
               </div>
+              {/* samples.length 是当前采样密度下的采样点总数。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">采样数</dt>
                 <dd>{samples.length}</dd>
               </div>
+              {/* peakCurvature 是当前所有采样点中的最大曲率。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">最大曲率</dt>
                 <dd>{peakCurvature.toFixed(4)}</dd>
@@ -1011,14 +1024,17 @@ export function App() {
               Selection
             </h3>
             <dl className="space-y-2 text-sm">
+              {/* selection 可能是 anchor、inHandle、outHandle 或 none。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">类型</dt>
                 <dd>{state.selection?.type ?? 'none'}</dd>
               </div>
+              {/* 只有选中锚点时才显示锚点坐标。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">X</dt>
                 <dd>{selectedNode ? Math.round(selectedNode.anchor.x) : '-'}</dd>
               </div>
+              {/* 没有选中锚点时显示 '-'。 */}
               <div className="flex justify-between">
                 <dt className="text-slate-400">Y</dt>
                 <dd>{selectedNode ? Math.round(selectedNode.anchor.y) : '-'}</dd>
@@ -1027,6 +1043,7 @@ export function App() {
           </div>
         </aside>
       </div>
+      {/* 底部状态栏：用紧凑形式显示当前模式和关键几何统计量。 */}
       <footer className="flex h-9 shrink-0 items-center justify-between border-t border-slate-800 bg-slate-950 px-5 text-xs text-slate-400">
         <span className="inline-flex items-center gap-2">
           <Grid3X3 size={14} />
